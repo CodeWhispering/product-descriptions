@@ -2,7 +2,7 @@
 
 # Gerador de Descrições de Produtos com IA
 
-[![Testes](https://github.com/NullVulp/product-descriptions/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/product-descriptions/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/product-descriptions/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/product-descriptions/actions/workflows/testes.yml)
 
 Gera os textos de uma página de produto a partir dos dados reais dele: **título SEO, meta descrição, descrição, benefícios e etiquetas**. Dá para fazer um produto de cada vez ou **um lote inteiro a partir de um CSV**, com exportação em CSV e JSON. A resposta da IA vem em JSON e é **conferida antes de chegar à tela**: tamanho dos campos e números que não estavam nos dados (que a IA pode ter inventado). Funciona com **Anthropic**, **qualquer API compatível com a da OpenAI** ou **Ollama** local. A interface é JavaScript puro com Vite; o servidor é Node.js com SQLite, sem SDK de IA.
 
