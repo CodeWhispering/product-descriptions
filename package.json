@@ -1,0 +1,29 @@
+{
+  "name": "product-descriptions",
+  "version": "1.0.0",
+  "description": "Gerador de descrições de produtos com IA: título SEO, meta descrição, descrição, benefícios e etiquetas em JSON conferido (tamanhos e números que não estavam nos dados), edição, e geração em lote a partir de CSV com exportação em CSV e JSON.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "demo": "node scripts/demo.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "author": "NullVulp",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource/albert-sans": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1"
+  },
+  "devDependencies": {
+    "jsdom": "^31.2.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

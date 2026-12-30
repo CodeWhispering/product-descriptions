@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbf6f1" />
+    <meta name="description" content="Gerador de descrições de produtos com IA: título SEO, meta descrição, descrição e benefícios, um a um ou em lote por CSV." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Descrições de produtos</title>
+  </head>
+  <body data-state="carregando">
+    <form class="keybar" id="keybar" hidden>
+      <label>Chave de acesso <input type="password" id="key" autocomplete="current-password" required /></label>
+      <button class="btn">Entrar</button>
+      <span id="key-msg"></span>
+    </form>
+    <p class="demo" id="demo" hidden>Modo demonstração: os textos vêm de um servidor de teste local, não de uma IA.</p>
+    <header class="top">
+      <p class="brand"><span aria-hidden="true">✦</span> vitrine</p>
+      <nav class="tabs" role="tablist" aria-label="Modo">
+        <button type="button" role="tab" class="tab" id="tab-one" aria-selected="true" aria-controls="panel-one">Um produto</button>
+        <button type="button" role="tab" class="tab" id="tab-batch" aria-selected="false" aria-controls="panel-batch">Lote (CSV)</button>
+      </nav>
+      <p class="ai" id="ai"></p>
+    </header>
+
+    <main class="page">
+      <section id="panel-one" role="tabpanel" aria-labelledby="tab-one" class="one">
+        <form class="form" id="form" novalidate>
+          <h1>Dados do produto</h1>
+          <p class="hint">A IA só usa o que estiver aqui: quanto mais detalhes reais, melhor o texto (e nada inventado).</p>
+          <label>Nome <input name="nome" maxlength="120" placeholder="ex.: Garrafa térmica 500 ml" /></label>
+          <label>Categoria <input name="categoria" maxlength="60" placeholder="ex.: Casa e cozinha" /></label>
+          <label>Características <textarea name="caracteristicas" rows="6" maxlength="2000" placeholder="Uma por linha: material, medidas, capacidade, o que vem na caixa…"></textarea></label>
+          <label>Público <input name="publico" maxlength="200" placeholder="ex.: quem leva café para o trabalho" /></label>
+          <label>Palavras-chave para SEO <input name="palavrasChave" maxlength="200" placeholder="ex.: garrafa térmica, garrafa inox" /></label>
+          <div class="grid2">
+            <label>Tom
+              <select name="tom">
+                <option value="profissional">Profissional</option>
+                <option value="descontraido">Descontraído</option>
+                <option value="tecnico">Técnico</option>
+                <option value="sofisticado">Sofisticado</option>
+              </select>
+            </label>
+            <label>Tamanho
+              <select name="tamanho">
+                <option value="curta">Curta</option>
+                <option value="media" selected>Média</option>
+                <option value="longa">Longa</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn" id="go">Gerar textos</button>
+            <button type="button" class="btn btn--ghost" id="example">Preencher exemplo</button>
+          </div>
+        </form>
+        <div class="out" id="out" aria-live="polite">
+          <div class="placeholder">
+            <p class="big">O texto aparece aqui</p>
+            <p>Título para buscadores, meta descrição, descrição, benefícios e etiquetas, prontos para copiar. Dá para editar antes de usar.</p>
+          </div>
+        </div>
+        <aside class="recent">
+          <h2>Gerados antes</h2>
+          <ul id="recent"></ul>
+        </aside>
+      </section>
+
+      <section id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" class="batch" hidden>
+        <form class="form batch__form" id="batch-form" novalidate>
+          <h1>Gerar em lote</h1>
+          <p class="hint">CSV com as colunas <code>nome</code> e <code>caracteristicas</code> (e, se quiser, <code>categoria</code>, <code>publico</code>, <code>palavras_chave</code>). Separador <code>;</code> ou <code>,</code>. Até 200 produtos.</p>
+          <label class="drop">Arquivo CSV <input type="file" name="arquivo" accept=".csv,text/csv" /></label>
+          <div class="grid3">
+            <label>Nome do lote <input name="nome" maxlength="80" placeholder="ex.: Coleção de verão" /></label>
+            <label>Tom
+              <select name="tom"><option value="profissional">Profissional</option><option value="descontraido">Descontraído</option><option value="tecnico">Técnico</option><option value="sofisticado">Sofisticado</option></select>
+            </label>
+            <label>Tamanho
+              <select name="tamanho"><option value="curta">Curta</option><option value="media" selected>Média</option><option value="longa">Longa</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn" id="batch-go">Gerar lote</button>
+            <button type="button" class="btn btn--stop" id="batch-stop" hidden>Parar</button>
+            <a class="link" href="/exemplo-produtos.csv" download>Baixar CSV de exemplo</a>
+          </div>
+        </form>
+        <div class="progress" id="progress" hidden>
+          <div class="progress__bar"><span id="progress-fill"></span></div>
+          <p id="progress-text" role="status"></p>
+        </div>
+        <div class="batch__out" id="batch-out"></div>
+        <aside class="batches">
+          <h2>Lotes anteriores</h2>
+          <ul id="batches"></ul>
+        </aside>
+      </section>
+    </main>
+    <p class="toast" id="toast" role="status" hidden></p>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
